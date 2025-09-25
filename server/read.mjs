@@ -11,3 +11,24 @@ async function getFileData() {
     return {};
   }
 }
+
+export async function getStationData() {
+  const data = await getFileData();
+  const featureData = data.features;
+
+  // Get only metro stations
+  const stationData = featureData.filter((stop) =>
+    ['1', '2', '4', '5'].includes(stop.properties.route_id)
+  );
+
+  // Get only necessary data
+  const processedStationData = stationData.map((station) => {
+    return {
+      name: station.properties.stop_name,
+      line: station.properties.route_id,
+      coordinates: station.geometry.coordinates,
+    };
+  });
+
+  return processedStationData;
+}
