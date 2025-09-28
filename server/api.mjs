@@ -12,6 +12,10 @@ app.get('/', (req, res) => {
   res.send('Hello World!');
 });
 
+app.use(function (req, res) {
+  res.status(404).json({error: 'Sorry can\'t find that!'});
+});
+
 app.listen(port, () => {
   console.log(`Example app app listening at http://localhost:${port}`);
 });
