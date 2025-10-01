@@ -34,8 +34,8 @@ export async function getStationData() {
     return {
       name: station.properties.stop_name,
       line: LINE_MAP[lineNumber] ?? lineNumber,
-      lat: station.geometry.coordinates[0],
-      long: station.geometry.coordinates[1],
+      lat: station.geometry.coordinates[1],
+      long: station.geometry.coordinates[0],
     };
   });
 
