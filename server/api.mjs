@@ -6,11 +6,6 @@ const port = 3042;
 
 const stationData = await getStationData();
 
-//Remove this test route
-app.get('/', (req, res) => {
-  res.send('Hello World!');
-});
-
 app.get('/api/stations', (req, res) => {
   res.json(stationData.map(({ name, line }) => ({ name, line })));
 });
