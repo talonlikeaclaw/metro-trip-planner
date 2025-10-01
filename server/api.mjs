@@ -44,7 +44,7 @@ app.get('/api/lines/:line/stations', (req, res) => {
 });
 
 app.use(function (req, res) {
-  res.status(404).json({ error: 'Sorry cannot find that' });
+  res.status(404).json({ error: 'NotFound', message: 'Resource not found' });
 });
 
 app.listen(port, () => {
