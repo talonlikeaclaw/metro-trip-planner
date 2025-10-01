@@ -30,7 +30,7 @@ export async function getStationData() {
 
   // Get only necessary data
   const processedStationData = stationData.map((station) => {
-    const lineNumber = station.properties.route_id;
+    const lineNumber = Number(station.properties.route_id);
     return {
       name: station.properties.stop_name,
       line: LINE_MAP[lineNumber] ?? lineNumber,
