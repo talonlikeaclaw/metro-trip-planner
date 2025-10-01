@@ -2,10 +2,9 @@ import express from 'express';
 import { getStationData } from './read.mjs';
 
 const app = express();
-const port = 3000;
+const port = 3042;
 
 const stationData = await getStationData();
-console.log(stationData);
 
 //Remove this test route
 app.get('/', (req, res) => {
@@ -13,9 +12,9 @@ app.get('/', (req, res) => {
 });
 
 app.use(function (req, res) {
-  res.status(404).json({error: 'Sorry can\'t find that!'});
+  res.status(404).json({ error: 'Sorry cannot find that' });
 });
 
 app.listen(port, () => {
-  console.log(`Example app app listening at http://localhost:${port}`);
+  console.log(`Metro planner backend app listening at http://localhost:${port}`);
 });
