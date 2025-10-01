@@ -42,8 +42,10 @@ app.use(function (req, res) {
   res.status(404).json({ error: 'NotFound', message: 'Resource not found' });
 });
 
-app.listen(port, () => {
-  console.log(
-    `Metro planner backend app listening at http://localhost:${port}`
-  );
-});
+if (!stationData || stationData.length > 0) {
+  app.listen(port, () => {
+    console.log(
+      `Metro planner backend app listening at http://localhost:${port}`
+    );
+  });
+}
