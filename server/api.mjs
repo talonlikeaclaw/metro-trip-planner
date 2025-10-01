@@ -38,6 +38,55 @@ app.get('/api/lines/:line/stations', (req, res) => {
   res.json(stationsOnLine);
 });
 
+app.get('/api/route', (req, res) => {
+  // Validate request (route?from=...&to=...)
+  const from = req.query.from.trim();
+  const to = req.query.to.trim();
+  if (!from || !to) {
+    res
+      .status(400)
+      .json({
+        error: 'BadRequest',
+        message: 'Missing from and to query params',
+      });
+  }
+
+  const fromStation = stationData.filter((station) => station.name === from);
+  const toStation = stationData.filter((station) => station.name === to);
+
+  // Validate stations exist
+  if (!fromStation) {
+    res
+      .status(404)
+      .json({ error: 'NotFound', message: `Station not found: ${from}` });
+  }
+
+  if (!toStation) {
+    res
+      .status(404)
+      .json({ error: 'NotFound', message: `Station not found: ${to}` });
+  }
+
+  // Validate they are on the same line
+  if (fromStation.line !== toStation.line) {
+    res
+      .status(400)
+      .json({
+        error: 'BadRequest',
+        message: 'Stations are not on the same line',
+      });
+  }
+
+  // TODO: slice the array from -> to
+
+  res.json({
+    line: fromStation.line,
+    from: fromStation.name,
+    to: toStation.name,
+    stations: [],
+  });
+});
+
 app.use(function (req, res) {
   res.status(404).json({ error: 'NotFound', message: 'Resource not found' });
 });
