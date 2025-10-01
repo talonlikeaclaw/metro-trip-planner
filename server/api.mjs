@@ -11,6 +11,9 @@ app.get('/', (req, res) => {
   res.send('Hello World!');
 });
 
+app.get('/api/stations', (req, res) => {
+  res.json(stationData.map(({ name, line }) => ({ name, line })));
+});
 app.use(function (req, res) {
   res.status(404).json({ error: 'Sorry cannot find that' });
 });
