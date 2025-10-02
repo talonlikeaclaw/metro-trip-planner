@@ -1,5 +1,6 @@
 import express from 'express';
 import { getStationData } from './read.mjs';
+import { getStationsBetween } from './helpers.mjs';
 
 const app = express();
 const port = 3042;
@@ -40,50 +41,37 @@ app.get('/api/lines/:line/stations', (req, res) => {
 
 app.get('/api/route', (req, res) => {
   // Validate request (route?from=...&to=...)
-  const from = req.query.from.trim();
-  const to = req.query.to.trim();
+  const from = (req.query.from || '').trim();
+  const to = (req.query.to || '').trim();
+
   if (!from || !to) {
-    res
-      .status(400)
-      .json({
-        error: 'BadRequest',
-        message: 'Missing from and to query params',
-      });
+    res.status(400).json({
+      error: 'BadRequest',
+      message: 'Missing from and to query params',
+    });
   }
 
-  const fromStation = stationData.filter((station) => station.name === from);
-  const toStation = stationData.filter((station) => station.name === to);
+  const result = getStationsBetween(stationData, from, to);
 
-  // Validate stations exist
-  if (!fromStation) {
-    res
-      .status(404)
-      .json({ error: 'NotFound', message: `Station not found: ${from}` });
+  if (result.error === 'NotFound') {
+    return res.status(404).json({
+      error: 'NotFound',
+      message: 'One or both stations not found',
+    });
   }
-
-  if (!toStation) {
-    res
-      .status(404)
-      .json({ error: 'NotFound', message: `Station not found: ${to}` });
+  if (result.error === 'DifferentLines') {
+    return res.status(400).json({
+      error: 'BadRequest',
+      message: 'Stations are on different lines',
+    });
   }
-
-  // Validate they are on the same line
-  if (fromStation.line !== toStation.line) {
-    res
-      .status(400)
-      .json({
-        error: 'BadRequest',
-        message: 'Stations are not on the same line',
-      });
-  }
-
-  // TODO: slice the array from -> to
 
   res.json({
-    line: fromStation.line,
-    from: fromStation.name,
-    to: toStation.name,
-    stations: [],
+    line: result.line,
+    from: from,
+    to: to,
+    count: result.stations.length,
+    stations: result.stations,
   });
 });
 
