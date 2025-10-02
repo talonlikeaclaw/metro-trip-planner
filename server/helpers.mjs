@@ -18,18 +18,14 @@ export function getStationsBetween(stationData, from, to) {
   const j = lineStations.findIndex((s) => s.name === toStation.name);
 
   // Determine order (forwards, backwards)
-  let low;
-  let high;
+  const low = Math.min(i, j);
+  const high = Math.max(i, j);
 
-  if (i < j) {
-    low = i;
-    high = j;
-  } else {
-    low = j;
-    high = i;
+  let route = lineStations.slice(low, high + 1);
+
+  if (i > j) {
+    route = route.reverse();
   }
-
-  const route = lineStations.slice(low, high + 1);
 
   return { line: fromStation.line, stations: route };
 }
