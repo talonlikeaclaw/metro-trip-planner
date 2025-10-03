@@ -47,7 +47,7 @@ app.get('/api/route', (req, res) => {
   if (!from || !to) {
     res.status(400).json({
       error: 'BadRequest',
-      message: 'Missing from and to query params',
+      message: 'Missing `from` and/or `to` query params',
     });
   }
 
