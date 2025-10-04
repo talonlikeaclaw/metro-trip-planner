@@ -1,7 +1,4 @@
-import { 
-  MapContainer, 
-  TileLayer
-} from 'react-leaflet';
+import { MapContainer, TileLayer } from 'react-leaflet';
 import MetroMarkers from './MetroMarkers';
 import 'leaflet/dist/leaflet.css';
 import './Map.css';
@@ -9,28 +6,11 @@ import './Map.css';
 // See https://www.youtube.com/watch?v=jD6813wGdBA if you want to customize the map
 // further (optional)
 
-export default function MapExample() {
-  const points =  [ 
-    {
-      name: 'one',
-      coordinates: [45.446465999988021, -73.603118],
-      color: 'lime'
-    },
-    {
-      name: 'two',
-      coordinates: [45.501342315993, -73.60383900042255],
-      color: 'lime'
-    },
-    {
-      name: 'three',
-      coordinates: [45.520830163089066, -73.58006390089389],
-      color: 'lime'
-    },
-  ];
-  const attribution = 
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+export default function Map({ route }) {
+  const attribution =
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-  
+
   // TODO this is a demo of react-leaflet.  Feel free to modify the CSS.
   return (
     <div className="ui-container">
@@ -45,11 +25,8 @@ export default function MapExample() {
         minZoom={10}
         maxZoom={16}
       >
-        <TileLayer
-          attribution={attribution}
-          url={tileUrl}
-        />
-        <MetroMarkers route={points}/> 
+        <TileLayer attribution={attribution} url={tileUrl} />
+        {route && route.stations && <MetroMarkers route={route} />}
       </MapContainer>
     </div>
   );
