@@ -1,16 +1,24 @@
 //import { useState } from "react";
 import './App.css';
-import MapExample from './components/MapExample';
-import UserStaionSelect from './components/UserStationSelect';
+import Map from './components/Map';
+import Header from './components/Header';
+import { useState } from 'react';
 
 function App() {
-
+  const [start, setStart] = useState('');
+  const [end, setEnd] = useState('');
+  const [route, setRoute] = useState([]);
 
   return (
     <div className="App">
-      <h1>Metro Trip Planner</h1>
-      <UserStaionSelect/>
-      <MapExample />
+      <Header
+        start={start}
+        setStart={setStart}
+        end={end}
+        setEnd={setEnd}
+        setRoute={setRoute}
+      />
+      <Map route={route} />
     </div>
   );
 }

@@ -9,7 +9,7 @@ const customIcon = new Icon({
   iconAnchor: [22, 30],
 });
 
-export default function MetroMarkers({route}) {
+export default function MetroMarkers({ route }) {
   if (!route || !route.stations) return null;
 
   const points = route.stations.map((station) => [station.lat, station.lng]);

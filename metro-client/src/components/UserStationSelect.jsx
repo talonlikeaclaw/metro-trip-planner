@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
 
-export default function UserStationSelect() {
+export default function UserStationSelect({
+  start,
+  setStart,
+  end,
+  setEnd,
+  setRoute,
+}) {
   const [stations, setStations] = useState([]);
-  const [start, setStart] = useState('');
-  const [end, setEnd] = useState('');
   const [lineStations, setLineStations] = useState([]);
 
   // Fetch only station names for first dropdown
