@@ -1,29 +1,33 @@
-import { Icon  } from 'leaflet';
-import { 
-  Marker,
-  Popup,
-  Polyline
-} from 'react-leaflet';
+import { Icon } from 'leaflet';
+import { Marker, Popup, Polyline } from 'react-leaflet';
 
 import markerImage from '../assets/marker-icon.png';
 
 const customIcon = new Icon({
   iconUrl: markerImage,
   iconSize: [38, 38],
-  iconAnchor: [22, 30]
+  iconAnchor: [22, 30],
 });
 
 export default function MetroMarkers({route}) {
-  const points = route.map(position => position.coordinates);
-  //beware, hardcoded!!!
+  if (!route || !route.stations) return null;
+
+  const points = route.stations.map((station) => [station.lat, station.lng]);
   return (
     <>
-      <Marker position={route[0].coordinates} icon={customIcon} >
-        <Popup><p>A point</p></Popup>
-      </Marker>
-      <Marker position={route[1].coordinates} icon={customIcon} />
-      <Marker position={route[2].coordinates} icon={customIcon} />
-      <Polyline pathOptions={{color: route[0].color}} positions={points} />
+      {route.stations.map((station) => (
+        <Marker
+          key={station.name}
+          position={[station.lat, station.lng]}
+          icon={customIcon}
+        >
+          <Popup>{station.name}</Popup>
+        </Marker>
+      ))}
+      <Polyline
+        pathOptions={{ color: route.line.toLowerCase() }}
+        positions={points}
+      />
     </>
   );
 }
