@@ -31,6 +31,19 @@ export default function UserStationSelect({
       .catch((err) => console.error('Error fetching line stations:', err));
   }, [start, stations]);
 
+  // Fetch metro route once we have tha start and end stations
+  useEffect(() => {
+    if (!start || !end) return;
+
+    // Source: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/URLSearchParams
+    const params = new URLSearchParams({ from: start, to: end });
+
+    fetch(`/api/route?${params.toString()}`)
+      .then((res) => res.json())
+      .then((data) => setRoute(data))
+      .catch((err) => console.error('Error fetching route:', err));
+  }, [start, end]);
+
   return (
     <>
       {/* First Station Selector */}
