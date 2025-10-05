@@ -42,7 +42,7 @@ export default function UserStationSelect({
       .then((res) => res.json())
       .then((data) => setRoute(data))
       .catch((err) => console.error('Error fetching route:', err));
-  }, [start, end]);
+  }, [start, end, setRoute]);
 
   return (
     <>
