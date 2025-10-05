@@ -9,6 +9,12 @@ const LINE_MAP = {
   5: 'Blue',
 };
 
+/**
+ * Reads and parses the stm_arrets_sig.geojson dataset from disk.
+ *
+ * @returns {Promise<Object>} Parsed JSON object.
+ *   Returns an empty object if the file cannot be read or parsed.
+ */
 async function getFileData() {
   try {
     const fileData = await fs.readFile(filePath, 'utf8');
@@ -19,6 +25,14 @@ async function getFileData() {
   }
 }
 
+/**
+ * Extracts and filters out non-metro entries and gets necessary fields.
+ *
+ * @returns {Promise<Array<Object>>} A list of simplified metro station objects:
+ * [
+ *   { name: string, line: string, lat: number, lng: number }
+ * ]
+ */
 export async function getStationData() {
   const data = await getFileData();
   const featureData = data.features;
