@@ -32,26 +32,32 @@ async function getFileData() {
  * [
  *   { name: string, line: string, lat: number, lng: number }
  * ]
+ *     Returns an empty array if extraction and filtering fails.
  */
 export async function getStationData() {
-  const data = await getFileData();
-  const featureData = data.features;
+  try {
+    const data = await getFileData();
+    const featureData = data.features;
 
-  // Get only metro stations
-  const stationData = featureData.filter((stop) =>
-    ['1', '2', '4', '5'].includes(stop.properties.route_id)
-  );
+    // Get only metro stations
+    const stationData = featureData.filter((stop) =>
+      ['1', '2', '4', '5'].includes(stop.properties.route_id)
+    );
 
-  // Get only necessary data
-  const processedStationData = stationData.map((station) => {
-    const lineNumber = Number(station.properties.route_id);
-    return {
-      name: station.properties.stop_name,
-      line: LINE_MAP[lineNumber] ?? lineNumber,
-      lat: station.geometry.coordinates[1],
-      lng: station.geometry.coordinates[0],
-    };
-  });
+    // Get only necessary data
+    const processedStationData = stationData.map((station) => {
+      const lineNumber = Number(station.properties.route_id);
+      return {
+        name: station.properties.stop_name,
+        line: LINE_MAP[lineNumber] ?? lineNumber,
+        lat: station.geometry.coordinates[1],
+        lng: station.geometry.coordinates[0],
+      };
+    });
 
-  return processedStationData;
+    return processedStationData;
+  } catch (err) {
+    console.error('Error processing STM station data:', err);
+    return [];
+  }
 }
