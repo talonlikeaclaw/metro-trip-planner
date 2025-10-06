@@ -11,10 +11,8 @@ export default function Map({ route }) {
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 
-  // TODO this is a demo of react-leaflet.  Feel free to modify the CSS.
   return (
     <div className="ui-container">
-      {/* See leaflet-container CSS class */}
       <MapContainer
         center={[45.5, -73.6]}
         zoom={12}
@@ -24,6 +22,7 @@ export default function Map({ route }) {
         preferCanvas={true}
         minZoom={10}
         maxZoom={16}
+        className="leaflet-container"
       >
         <TileLayer attribution={attribution} url={tileUrl} />
         {route && route.stations && <MetroMarkers route={route} />}
