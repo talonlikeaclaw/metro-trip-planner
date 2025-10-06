@@ -22,12 +22,13 @@ function removeTags(str) {
 
 export default function StationInfo({ stationName }) {
   const [info, setInfo] = useState(null);
-  // TODO: Implement state/setState for user loading feedback
+  const [status, setStatus] = useState('waiting');
 
   useEffect(() => {
     if (!stationName) return;
 
     // Reset previous info
+    setStatus('loading');
     setInfo(null);
 
     async function fetchWikipediaInfo() {
@@ -60,9 +61,13 @@ export default function StationInfo({ stationName }) {
             snippet: first.snippet,
             pageUrl: `https://en.wikipedia.org/?curid=${first.pageid}`,
           });
+          setStatus('success');
+        } else {
+          setStatus('no-results');
         }
       } catch (err) {
         console.error('Wikipedia fetch failed:', err);
+        setStatus('error');
       }
     }
 
@@ -74,7 +79,16 @@ export default function StationInfo({ stationName }) {
   return (
     <>
       <h3>{stationName}</h3>
-      {info && (
+
+      {status === 'loading' && <p>Loading Wikipedia info...</p>}
+
+      {status === 'error' && (
+        <p style={{ color: 'red' }}>Failed to load Wikipedia info.</p>
+      )}
+
+      {status === 'no-results' && <p>No Wikipedia page found for this station.</p>}
+
+      {info && status === 'success' && (
         <>
           <p>{removeTags(info.snippet)}</p>
           <a href={info.pageUrl} target="_blank" rel="noreferrer">
