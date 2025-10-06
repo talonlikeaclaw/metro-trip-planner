@@ -5,12 +5,29 @@ import { getStationsBetween } from './helpers.mjs';
 const app = express();
 const port = 3042;
 
+/**
+ * Initializes station data from the STM dataset before starting the server.
+ * The server will not start if the dataset fails to load.
+ */
 const stationData = await getStationData();
 
+/**
+ * @route GET /api/stations
+ * @description Returns a simplified list of all metro station names and their lines.
+ *              Used to populate the first dropdown (starting station).
+ * @returns {Array<{name: string, line: string}>}
+ */
 app.get('/api/stations', (req, res) => {
   res.json(stationData.map(({ name, line }) => ({ name, line })));
 });
 
+/**
+ * @route GET /api/lines/:line/stations
+ * @description Returns all stations on a given line.
+ *              Used to populate the second dropdown once the first station is selected.
+ * @param {string} line - The color of the metro line ("Green", "Orange").
+ * @returns {Array<{name: string, line: string, lat: number, lng: number}>}
+ */
 app.get('/api/lines/:line/stations', (req, res) => {
   // Validate line param
   const lineParam = req.params.line?.trim();
@@ -39,6 +56,21 @@ app.get('/api/lines/:line/stations', (req, res) => {
   res.json(stationsOnLine);
 });
 
+/**
+ * @route GET /api/route
+ * @description Returns the list of stations between two points on the same metro line.
+ *              Expects query parameters ?from=<station>&to=<station>.
+ * @query {string} from - Starting station name.
+ * @query {string} to - Destination station name.
+ * @returns {Object}
+ * {
+ *   line: string,
+ *   from: string,
+ *   to: string,
+ *   count: number,
+ *   stations: Array<{ name, line, lat, lng }>
+ * }
+ */
 app.get('/api/route', (req, res) => {
   // Validate request (route?from=...&to=...)
   const from = (req.query.from || '').trim();
@@ -75,14 +107,23 @@ app.get('/api/route', (req, res) => {
   });
 });
 
+/**
+ * Default 404 handler for any undefined routes.
+ */
 app.use(function (req, res) {
   res.status(404).json({ error: 'NotFound', message: 'Resource not found' });
 });
 
+/**
+ * Starts the Express server only if valid data was loaded.
+ */
 if (!stationData || stationData.length > 0) {
   app.listen(port, () => {
     console.log(
       `Metro planner backend app listening at http://localhost:${port}`
     );
   });
+} else {
+  console.error('Failed to start server: station data not available');
+  process.exit(1);
 }
