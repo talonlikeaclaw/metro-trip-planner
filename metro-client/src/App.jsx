@@ -3,6 +3,7 @@ import './App.css';
 import Map from './components/Map';
 import Header from './components/Header';
 import { useState } from 'react';
+import RouteOverview from './components/RouteOverview';
 
 function App() {
   const [start, setStart] = useState('');
@@ -18,6 +19,7 @@ function App() {
         setEnd={setEnd}
         setRoute={setRoute}
       />
+      <RouteOverview route={route} />
       <Map route={route} />
     </div>
   );
