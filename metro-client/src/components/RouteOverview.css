@@ -1,11 +1,23 @@
-.route-overview {
+#route-section {
+  display: flex;
+  flex-direction: column;
+  padding: 2em;
+  margin: 1em;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+}
+
+#route-overview {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5em;
-  padding: 1em;
   margin: 1em;
+}
+
+#route-overview-header {
+  font-size: 1.5em;
 }
 
 .route-item {
@@ -27,8 +39,9 @@
 }
 
 .station-name {
-  font-size: 0.8em;
-  margin-top: 1.3em;
+  font-size: 0.9em;
+  font-weight: bold;
+  margin-top: 0.4em;
   text-align: center;
   word-wrap: break-word;
   overflow-wrap: break-word;
