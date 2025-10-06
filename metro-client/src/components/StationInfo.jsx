@@ -30,8 +30,10 @@ export default function StationInfo({ stationName }) {
     setInfo(null);
 
     // Build Wikipedia query
+    const baseName = stationName.slice(8);
+
     const query = encodeURIComponent(
-      `${stationName.replace(/ /g, '_')}_Station`
+      `${baseName.replace(/ /g, '_')}_Station`
     );
 
     const url =
