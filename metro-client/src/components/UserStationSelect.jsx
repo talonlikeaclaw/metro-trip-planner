@@ -10,39 +10,63 @@ export default function UserStationSelect({
 }) {
   const [stations, setStations] = useState([]);
   const [lineStations, setLineStations] = useState([]);
+  // TODO: Modularize into single component and fix fetch "Stations are on different lines"
 
   // Fetch only station names for first dropdown
   useEffect(() => {
-    fetch('/api/stations')
-      .then((res) => res.json())
-      .then((data) => setStations(data))
-      .catch((err) => console.error('Error fetching stations:', err));
+    async function fetchStations() {
+      try {
+        const res = await fetch('/api/stations');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setStations(data);
+      } catch (err) {
+        console.error('Error fetching stations:', err);
+      }
+    }
+
+    fetchStations();
   }, []);
 
   useEffect(() => {
-    if (!start) return;
+    async function fetchLineStations() {
+      if (!start) return;
 
-    const station = stations.find((s) => s.name === start);
-    if (!station) return;
+      const station = stations.find((s) => s.name === start);
+      if (!station) return;
 
-    // Fetch all stations on same line with full data
-    fetch(`/api/lines/${station.line}/stations`)
-      .then((res) => res.json())
-      .then((data) => setLineStations(data))
-      .catch((err) => console.error('Error fetching line stations:', err));
+      try {
+        const res = await fetch(`/api/lines/${station.line}/stations`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setLineStations(data);
+      } catch (err) {
+        console.error('Error fetching line stations:', err);
+      }
+    }
+
+    fetchLineStations();
   }, [start, stations]);
 
   // Fetch metro route once we have tha start and end stations
   useEffect(() => {
-    if (!start || !end) return;
+    async function fetchRoute() {
+      if (!start || !end) return;
 
-    // Source: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/URLSearchParams
-    const params = new URLSearchParams({ from: start, to: end });
+      // Source: https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/URLSearchParams
+      const params = new URLSearchParams({ from: start, to: end });
 
-    fetch(`/api/route?${params.toString()}`)
-      .then((res) => res.json())
-      .then((data) => setRoute(data))
-      .catch((err) => console.error('Error fetching route:', err));
+      try {
+        const res = await fetch(`/api/route?${params.toString()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setRoute(data);
+      } catch (err) {
+        console.error('Error fetching route:', err);
+      }
+    }
+
+    fetchRoute();
   }, [start, end, setRoute]);
 
   return (

@@ -22,6 +22,7 @@ function removeTags(str) {
 
 export default function StationInfo({ stationName }) {
   const [info, setInfo] = useState(null);
+  // TODO: Implement state/setState for user loading feedback
 
   useEffect(() => {
     if (!stationName) return;
@@ -29,40 +30,43 @@ export default function StationInfo({ stationName }) {
     // Reset previous info
     setInfo(null);
 
-    // Build Wikipedia query
-    const baseName = stationName.slice(8);
+    async function fetchWikipediaInfo() {
+      try {
+        // Build Wikipedia query
+        const baseName = stationName.slice(8);
 
-    const query = encodeURIComponent(
-      `${baseName.replace(/ /g, '_')}_Station`
-    );
+        const query = encodeURIComponent(
+          `${baseName.replace(/ /g, '_')}_Station`
+        );
 
-    const url =
-      `https://en.wikipedia.org/w/api.php` +
-      `?action=query&format=json&origin=*` +
-      `&list=search&formatversion=2&srsearch=${query}`;
+        const url =
+          `https://en.wikipedia.org/w/api.php` +
+          `?action=query&format=json&origin=*` +
+          `&list=search&formatversion=2&srsearch=${query}`;
 
-    const options = {
-      headers: { 'Api-User-Agent': 'talon.dunbar@dawsoncollege.qc.ca' },
-    };
+        const options = {
+          headers: { 'Api-User-Agent': 'talon.dunbar@dawsoncollege.qc.ca' },
+        };
 
-    const req = new Request(url, options);
+        const res = await fetch(url, options);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-    fetch(req)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${r.status}`);
-        return res.json();
-      })
-      .then((data) => {
+        const data = await res.json();
         const first = data?.query?.search?.[0];
-        setInfo({
-          title: first.title,
-          snippet: first.snippet,
-          pageUrl: `https://en.wikipedia.org/?curid=${first.pageid}`,
-        });
-      })
-      .catch((err) => {
+
+        if (first) {
+          setInfo({
+            title: first.title,
+            snippet: first.snippet,
+            pageUrl: `https://en.wikipedia.org/?curid=${first.pageid}`,
+          });
+        }
+      } catch (err) {
         console.error('Wikipedia fetch failed:', err);
-      });
+      }
+    }
+
+    fetchWikipediaInfo();
   }, [stationName]);
 
   if (!stationName) return null;
