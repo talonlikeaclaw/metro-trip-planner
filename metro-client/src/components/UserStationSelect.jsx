@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import './Header.css';
+import StationDropdown from './StationDropdown';
 
 export default function UserStationSelect({
   start,
@@ -72,34 +73,23 @@ export default function UserStationSelect({
   return (
     <>
       {/* First Station Selector */}
-      <div className="station-selector">
-        <p>Origin Station:</p>
-        <select value={start} onChange={(e) => setStart(e.target.value)}>
-          <option value="">-- Choose a start station --</option>
-          {stations.map((s) => (
-            <option key={s.name} value={s.name}>
-              {s.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <StationDropdown
+        id="start-station"
+        label="Origin Station:"
+        value={start}
+        onChange={setStart}
+        options={stations}
+      />
 
       {/* Second Station Selector */}
-      <div className="station-selector">
-        <p>Destination Station:</p>
-        <select
-          value={end}
-          onChange={(e) => setEnd(e.target.value)}
-          disabled={!lineStations.length}
-        >
-          <option value="">-- Choose an end station --</option>
-          {lineStations.map((s) => (
-            <option key={s.name} value={s.name}>
-              {s.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <StationDropdown
+        id="end-station"
+        label="Destination Station:"
+        value={end}
+        onChange={setEnd}
+        options={lineStations}
+        disabled={!lineStations.length}
+      />
     </>
   );
 }
