@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import './Header.css';
 
 export default function UserStationSelect({
   start,
@@ -47,7 +48,8 @@ export default function UserStationSelect({
   return (
     <>
       {/* First Station Selector */}
-      <div className="station">
+      <div className="station-selector">
+        <p>Origin Station:</p>
         <select value={start} onChange={(e) => setStart(e.target.value)}>
           <option value="">-- Choose a start station --</option>
           {stations.map((s) => (
@@ -59,7 +61,8 @@ export default function UserStationSelect({
       </div>
 
       {/* Second Station Selector */}
-      <div>
+      <div className="station-selector">
+        <p>Destination Station:</p>
         <select
           value={end}
           onChange={(e) => setEnd(e.target.value)}
