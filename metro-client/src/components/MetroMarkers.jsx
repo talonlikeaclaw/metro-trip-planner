@@ -2,6 +2,7 @@ import { Icon } from 'leaflet';
 import { Marker, Popup, Polyline } from 'react-leaflet';
 
 import markerImage from '../assets/marker-icon.png';
+import StationInfo from './StationInfo';
 
 const customIcon = new Icon({
   iconUrl: markerImage,
@@ -21,7 +22,9 @@ export default function MetroMarkers({ route }) {
           position={[station.lat, station.lng]}
           icon={customIcon}
         >
-          <Popup>{station.name}</Popup>
+          <Popup>
+            <StationInfo stationName={station.name} />
+          </Popup>
         </Marker>
       ))}
       <Polyline
