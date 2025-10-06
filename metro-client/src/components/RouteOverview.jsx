@@ -1,7 +1,7 @@
 import RouteBlock from './RouteBlock';
 import './RouteOverview.css';
 
-export default function RouteView({ route }) {
+export default function RouteOverview({ route }) {
   if (!route || !route.stations) return null;
 
   const line = route.stations[0].line;
