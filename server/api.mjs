@@ -156,12 +156,28 @@ app.use(function (err, req, res, next) {
 
 /**
  * Starts the Express server only if valid data was loaded.
+ * Graceful shutdown on process termination signals.
+ * Closes the HTTP server to stop accepting new requests.
  */
 if (!stationData || stationData.length > 0) {
   app.listen(port, () => {
     console.log(
       `Metro planner backend app listening at http://localhost:${port}`
     );
+function handleShutdown(signal) {
+  console.debug(`${signal} signal received: closing HTTP server`);
+  if (server) {
+    server.close(() => {
+      console.debug('HTTP server closed');
+      process.exit(0);
+    });
+  } else {
+    process.exit(0);
+  }
+}
+
+process.on('SIGTERM', () => handleShutdown('SIGTERM'));
+process.on('SIGINT', () => handleShutdown('SIGINT'));
   });
 } else {
   console.error('Failed to start server: station data not available');
