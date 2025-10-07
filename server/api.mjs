@@ -116,6 +116,9 @@ app.get('/api/route', (req, res, next) => {
   }
 });
 
+// Serve the built React client (in production)
+app.use(express.static('../metro-client/dist'));
+
 /**
  * Default 404 handler for any undefined routes.
  */
