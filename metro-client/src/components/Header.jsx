@@ -1,7 +1,7 @@
 import UserStationSelect from './UserStationSelect';
 import './Header.css';
 
-export default function Header({ start, setStart, end, setEnd, setRoute }) {
+export default function Header({ start, setStart, end, setEnd, setRoute, error, setError }) {
   return (
     <div className="header">
       <h1 id="app-title">Metro Trip Planner</h1>
@@ -13,8 +13,10 @@ export default function Header({ start, setStart, end, setEnd, setRoute }) {
           end={end}
           setEnd={setEnd}
           setRoute={setRoute}
+          setError={setError}
         />
       </div>
+      {error && <p className="error-banner">{error}</p>}
     </div>
   );
 }

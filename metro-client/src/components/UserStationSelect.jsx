@@ -8,6 +8,7 @@ export default function UserStationSelect({
   end,
   setEnd,
   setRoute,
+  setError,
 }) {
   const [stations, setStations] = useState([]);
   const [lineStations, setLineStations] = useState([]);
@@ -22,6 +23,7 @@ export default function UserStationSelect({
     setEnd('');
     setLineStations([]);
     setRoute(null);
+    setError('');
   }
 
   // Fetch only station names for first dropdown
@@ -32,13 +34,15 @@ export default function UserStationSelect({
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         setStations(data);
+        setError('');
       } catch (err) {
         console.error('Error fetching stations:', err);
+        setError('Unable to load stations. Please refresh the page.');
       }
     }
 
     fetchStations();
-  }, []);
+  }, [setError]);
 
   // Fetch all stations on the line after origin is selected
   useEffect(() => {
@@ -52,14 +56,19 @@ export default function UserStationSelect({
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         setLineStations(data);
+        setError('');
       } catch (err) {
         console.error('Error fetching line stations:', err);
         setRoute(null);
+        setLineStations([]);
+        setError(
+          'Unable to load stations for that line. Please choose another origin.'
+        );
       }
     }
 
     fetchLineStations();
-  }, [start, stations]);
+  }, [start, stations, setError, setRoute]);
 
   // Fetch metro route once we have tha start and end stations
   useEffect(() => {
@@ -74,13 +83,16 @@ export default function UserStationSelect({
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         setRoute(data);
+        setError('');
       } catch (err) {
         console.error('Error fetching route:', err);
+        setRoute(null);
+        setError('Unable to calculate that route.');
       }
     }
 
     fetchRoute();
-  }, [start, end, setRoute]);
+  }, [start, end, setRoute, setError]);
 
   return (
     <>
