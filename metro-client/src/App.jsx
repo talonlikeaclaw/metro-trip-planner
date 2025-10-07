@@ -8,7 +8,7 @@ import RouteOverview from './components/RouteOverview';
 function App() {
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
-  const [route, setRoute] = useState([]);
+  const [route, setRoute] = useState(null);
   const [selectedStation, setSelectedStation] = useState('');
 
   return (
