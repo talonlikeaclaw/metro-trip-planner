@@ -17,8 +17,12 @@ const stationData = await getStationData();
  *              Used to populate the first dropdown (starting station).
  * @returns {Array<{name: string, line: string}>}
  */
-app.get('/api/stations', (req, res) => {
-  res.json(stationData.map(({ name, line }) => ({ name, line })));
+app.get('/api/stations', (req, res, next) => {
+  try {
+    res.json(stationData.map(({ name, line }) => ({ name, line })));
+  } catch (err) {
+    next(err);
+  }
 });
 
 /**
@@ -28,32 +32,36 @@ app.get('/api/stations', (req, res) => {
  * @param {string} line - The color of the metro line ("Green", "Orange").
  * @returns {Array<{name: string, line: string, lat: number, lng: number}>}
  */
-app.get('/api/lines/:line/stations', (req, res) => {
-  // Validate line param
-  const lineParam = req.params.line?.trim();
+app.get('/api/lines/:line/stations', (req, res, next) => {
+  try {
+    // Validate line param
+    const lineParam = req.params.line?.trim();
 
-  if (!lineParam) {
-    return res
-      .status(400)
-      .json({ error: 'BadRequest', message: 'Line is required' });
+    if (!lineParam) {
+      return res
+        .status(400)
+        .json({ error: 'BadRequest', message: 'Line is required' });
+    }
+
+    // Normalize param to match LINE_MAP format
+    const normalized =
+      lineParam.charAt(0).toUpperCase() + lineParam.slice(1).toLowerCase();
+
+    const stationsOnLine = stationData.filter(
+      (station) => station.line === normalized
+    );
+
+    if (stationsOnLine.length === 0) {
+      return res.status(404).json({
+        error: 'NotFound',
+        message: `No stations found for line ${lineParam}`,
+      });
+    }
+
+    res.json(stationsOnLine);
+  } catch (err) {
+    next(err);
   }
-
-  // Normalize param to match LINE_MAP format
-  const normalized =
-    lineParam.charAt(0).toUpperCase() + lineParam.slice(1).toLowerCase();
-
-  const stationsOnLine = stationData.filter(
-    (station) => station.line === normalized
-  );
-
-  if (stationsOnLine.length === 0) {
-    return res.status(404).json({
-      error: 'NotFound',
-      message: `No stations found for line ${lineParam}`,
-    });
-  }
-
-  res.json(stationsOnLine);
 });
 
 /**
@@ -71,40 +79,44 @@ app.get('/api/lines/:line/stations', (req, res) => {
  *   stations: Array<{ name, line, lat, lng }>
  * }
  */
-app.get('/api/route', (req, res) => {
-  // Validate request (route?from=...&to=...)
-  const from = (req.query.from || '').trim();
-  const to = (req.query.to || '').trim();
+app.get('/api/route', (req, res, next) => {
+  try {
+    // Validate request (route?from=...&to=...)
+    const from = (req.query.from || '').trim();
+    const to = (req.query.to || '').trim();
 
-  if (!from || !to) {
-    res.status(400).json({
-      error: 'BadRequest',
-      message: 'Missing `from` and/or `to` query params',
+    if (!from || !to) {
+      res.status(400).json({
+        error: 'BadRequest',
+        message: 'Missing `from` and/or `to` query params',
+      });
+    }
+
+    const result = getStationsBetween(stationData, from, to);
+
+    if (result.error === 'NotFound') {
+      return res.status(404).json({
+        error: 'NotFound',
+        message: 'One or both stations not found',
+      });
+    }
+    if (result.error === 'DifferentLines') {
+      return res.status(400).json({
+        error: 'BadRequest',
+        message: 'Stations are on different lines',
+      });
+    }
+
+    res.json({
+      line: result.line,
+      from: from,
+      to: to,
+      count: result.stations.length,
+      stations: result.stations,
     });
+  } catch (err) {
+    next(err);
   }
-
-  const result = getStationsBetween(stationData, from, to);
-
-  if (result.error === 'NotFound') {
-    return res.status(404).json({
-      error: 'NotFound',
-      message: 'One or both stations not found',
-    });
-  }
-  if (result.error === 'DifferentLines') {
-    return res.status(400).json({
-      error: 'BadRequest',
-      message: 'Stations are on different lines',
-    });
-  }
-
-  res.json({
-    line: result.line,
-    from: from,
-    to: to,
-    count: result.stations.length,
-    stations: result.stations,
-  });
 });
 
 /**
