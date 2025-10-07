@@ -5,11 +5,8 @@ import { getStationsBetween } from './helpers.mjs';
 const app = express();
 const port = 3042;
 
-/**
- * Initializes station data from the STM dataset before starting the server.
- * The server will not start if the dataset fails to load.
- */
-const stationData = await getStationData();
+let server;
+let stationData;
 
 /**
  * @route GET /api/stations
@@ -155,15 +152,9 @@ app.use(function (err, req, res, next) {
 });
 
 /**
- * Starts the Express server only if valid data was loaded.
  * Graceful shutdown on process termination signals.
  * Closes the HTTP server to stop accepting new requests.
  */
-if (!stationData || stationData.length > 0) {
-  app.listen(port, () => {
-    console.log(
-      `Metro planner backend app listening at http://localhost:${port}`
-    );
 function handleShutdown(signal) {
   console.debug(`${signal} signal received: closing HTTP server`);
   if (server) {
@@ -178,8 +169,23 @@ function handleShutdown(signal) {
 
 process.on('SIGTERM', () => handleShutdown('SIGTERM'));
 process.on('SIGINT', () => handleShutdown('SIGINT'));
+
+
+/**
+ * Initializes station data from the STM dataset before starting the server.
+ * The server will not start if the dataset fails to load.
+ */
+try {
+  stationData = await getStationData();
+
+  if (!stationData || stationData.length === 0) {
+    throw new Error('Station data is empty or unavailable');
+  }
+
+  server = app.listen(port, () => {
+    console.log(`Metro planner backend listening at http://localhost:${port}`);
   });
-} else {
-  console.error('Failed to start server: station data not available');
+} catch (err) {
+  console.error('Failed to start server:', err.message);
   process.exit(1);
 }
