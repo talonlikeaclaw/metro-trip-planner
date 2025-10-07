@@ -28,7 +28,7 @@ export default function MetroMarkers({ route, setSelectedStation }) {
           }}
         >
           <Popup>
-            <StationInfo stationName={station.name} />
+            <StationInfo station={station} />
           </Popup>
         </Marker>
       ))}

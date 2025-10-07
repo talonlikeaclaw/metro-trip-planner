@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './Map.css';
 
 /**
  * Safely removes HTML tags and decodes entities from a string.
@@ -18,12 +19,12 @@ function sanitizeHtml(html) {
   return temp.textContent.trim();
 }
 
-export default function StationInfo({ stationName }) {
+export default function StationInfo({ station }) {
   const [info, setInfo] = useState(null);
   const [status, setStatus] = useState('waiting');
 
   useEffect(() => {
-    if (!stationName) return;
+    if (!station) return;
 
     // Reset previous info
     setStatus('loading');
@@ -32,7 +33,7 @@ export default function StationInfo({ stationName }) {
     async function fetchWikipediaInfo() {
       try {
         // Build Wikipedia query
-        const baseName = stationName.slice(8);
+        const baseName = station.name.slice(8);
 
         const query = encodeURIComponent(
           `${baseName.replace(/ /g, '_')}_Station_Montreal_Metro`
@@ -70,31 +71,38 @@ export default function StationInfo({ stationName }) {
     }
 
     fetchWikipediaInfo();
-  }, [stationName]);
+  }, [station]);
 
-  if (!stationName) return null;
+  if (!station.name) return null;
   return (
     <>
-      <h3>{stationName}</h3>
+      <section
+        className="station-info"
+        style={{
+          border: '5px solid ' + station.line.toLowerCase(),
+        }}
+      >
+        <h3 style={{ color: station.line.toLowerCase() }}>{station.name}</h3>
 
-      {status === 'loading' && <p>Loading Wikipedia info...</p>}
+        {status === 'loading' && <p>Loading Wikipedia info...</p>}
 
-      {status === 'error' && (
-        <p style={{ color: 'red' }}>Failed to load Wikipedia info.</p>
-      )}
+        {status === 'error' && (
+          <p style={{ color: 'red' }}>Failed to load Wikipedia info.</p>
+        )}
 
-      {status === 'no-results' && (
-        <p>No Wikipedia page found for this station.</p>
-      )}
+        {status === 'no-results' && (
+          <p>No Wikipedia page found for this station.</p>
+        )}
 
-      {info && status === 'success' && (
-        <>
-          <p>{sanitizeHtml(info.snippet)}</p>
-          <a href={info.pageUrl} target="_blank" rel="noreferrer">
-            Read more on Wikipedia
-          </a>
-        </>
-      )}
+        {info && status === 'success' && (
+          <>
+            <p>{sanitizeHtml(info.snippet)}</p>
+            <a href={info.pageUrl} target="_blank" rel="noreferrer">
+              Read more on Wikipedia
+            </a>
+          </>
+        )}
+      </section>
     </>
   );
 }

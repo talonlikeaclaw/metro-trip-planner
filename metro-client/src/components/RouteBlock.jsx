@@ -8,7 +8,7 @@ export default function RouteBlock({ station, selectedStation }) {
       <section className="route-item">
         <div
           className={`route-block ${isActive ? 'active' : ''}`}
-          style={{ backgroundColor: station.line }}
+          style={{ backgroundColor: station.line.toLowerCase() }}
         ></div>
         <p className="station-name">{station.name}</p>
       </section>
