@@ -115,6 +115,34 @@ app.use(function (req, res) {
 });
 
 /**
+ * Global error handler middleware.
+ * Prevents the server from crashing and only provides error details in dev mode.
+ */
+// eslint-disable-next-line no-unused-vars
+app.use(function (err, req, res, next) {
+  console.error(err.stack);
+
+  const isDev = req.app.get('env') === 'development';
+  let error;
+
+  if (isDev) {
+    error = {
+      status: err.status || 500,
+      message: err.message,
+      stack: err.stack,
+    };
+  } else {
+    error = {
+      status: err.status || 500,
+      message: 'Internal Server Error',
+    };
+  }
+
+  res.status(err.status || 500);
+  res.json({ error });
+});
+
+/**
  * Starts the Express server only if valid data was loaded.
  */
 if (!stationData || stationData.length > 0) {
