@@ -25,6 +25,9 @@ export default function MetroMarkers({ route, setSelectedStation }) {
             click: () => {
               setSelectedStation(station.name);
             },
+            popupclose: () => {
+              setSelectedStation('');
+            },
           }}
         >
           <Popup>
