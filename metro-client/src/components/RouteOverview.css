@@ -36,6 +36,11 @@
   justify-content: center;
   color: white;
   font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, outline 0.2s ease;
+}
+
+.route-block:hover {
+  transform: scale(1.08);
 }
 
 .station-name {
@@ -52,5 +57,5 @@
 .route-block.active {
   outline: 3px solid gold;
   box-shadow: 0 0 8px gold;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, outline 0.2s ease;
 }
