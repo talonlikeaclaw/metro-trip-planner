@@ -36,7 +36,7 @@ export default function StationInfo({ station }) {
         const baseName = station.name.slice(8);
 
         const query = encodeURIComponent(
-          `${baseName.replace(/ /g, '_')}_Station_Montreal_Metro`
+          `${baseName.replace(/ /g, '_')}_Station`
         );
 
         const url =
