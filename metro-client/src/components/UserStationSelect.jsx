@@ -11,7 +11,18 @@ export default function UserStationSelect({
 }) {
   const [stations, setStations] = useState([]);
   const [lineStations, setLineStations] = useState([]);
-  // TODO: Modularize into single component and fix fetch "Stations are on different lines"
+
+  /**
+   * Reset downstream selections when the origin station changes.
+   *
+   * @param {string} nextStart - The next origin station.
+   */
+  function handleStartChange(nextStart) {
+    setStart(nextStart);
+    setEnd('');
+    setLineStations([]);
+    setRoute(null);
+  }
 
   // Fetch only station names for first dropdown
   useEffect(() => {
@@ -29,20 +40,21 @@ export default function UserStationSelect({
     fetchStations();
   }, []);
 
+  // Fetch all stations on the line after origin is selected
   useEffect(() => {
+    if (!start) return;
+
     async function fetchLineStations() {
-      if (!start) return;
-
-      const station = stations.find((s) => s.name === start);
-      if (!station) return;
-
       try {
+        const station = stations.find((s) => s.name === start);
+        if (!station) return;
         const res = await fetch(`/api/lines/${station.line}/stations`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         setLineStations(data);
       } catch (err) {
         console.error('Error fetching line stations:', err);
+        setRoute(null);
       }
     }
 
@@ -77,7 +89,7 @@ export default function UserStationSelect({
         id="start-station"
         label="Origin Station:"
         value={start}
-        onChange={setStart}
+        onChange={handleStartChange}
         options={stations}
       />
 
