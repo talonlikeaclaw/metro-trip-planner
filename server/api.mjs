@@ -83,7 +83,7 @@ app.get('/api/route', (req, res, next) => {
     const to = (req.query.to || '').trim();
 
     if (!from || !to) {
-      res.status(400).json({
+      return res.status(400).json({
         error: 'BadRequest',
         message: 'Missing `from` and/or `to` query params',
       });
@@ -97,6 +97,7 @@ app.get('/api/route', (req, res, next) => {
         message: 'One or both stations not found',
       });
     }
+
     if (result.error === 'DifferentLines') {
       return res.status(400).json({
         error: 'BadRequest',
@@ -172,7 +173,6 @@ function handleShutdown(signal) {
 
 process.on('SIGTERM', () => handleShutdown('SIGTERM'));
 process.on('SIGINT', () => handleShutdown('SIGINT'));
-
 
 /**
  * Initializes station data from the STM dataset before starting the server.
