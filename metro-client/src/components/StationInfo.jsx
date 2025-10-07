@@ -1,23 +1,21 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Removes any HTML tags from a given string and returns plain text.
+ * Safely removes HTML tags and decodes entities from a string.
  *
- * @param {string} str - The input string that contains HTML tags.
- * @returns {string|boolean} - The plain text version of the string, or false if null/empty.
- *
- * @source GeeksforGeeks:
- * https://www.geeksforgeeks.org/
- * javascript-how-to-strip-out-html-tags-from-a-string-using-javascript/
+ * @param {string} html - The HTML string to sanitize.
+ * @returns {string} - Plain text with HTML tags removed and entities decoded.
+ * @source MDN Web Docs & Stackoverflow
+ * https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML#security_considerations
+ * https://stackoverflow.com/questions/7394748/
+ * whats-the-right-way-to-decode-a-string-that-has-special-html-entities-in-it/7394787#7394787
  */
-function removeTags(str) {
-  if (str === null || str === '') return false;
-  else str = str.toString();
+function sanitizeHtml(html) {
+  if (!html) return '';
 
-  // Regular expression to identify HTML tags in
-  // the input string. Replacing the identified
-  // HTML tag with a null string.
-  return str.replace(/(<([^>]+)>)/gi, '');
+  const temp = document.createElement('div');
+  temp.innerHTML = html;
+  return temp.textContent.trim();
 }
 
 export default function StationInfo({ stationName }) {
@@ -75,7 +73,6 @@ export default function StationInfo({ stationName }) {
   }, [stationName]);
 
   if (!stationName) return null;
-
   return (
     <>
       <h3>{stationName}</h3>
@@ -86,11 +83,13 @@ export default function StationInfo({ stationName }) {
         <p style={{ color: 'red' }}>Failed to load Wikipedia info.</p>
       )}
 
-      {status === 'no-results' && <p>No Wikipedia page found for this station.</p>}
+      {status === 'no-results' && (
+        <p>No Wikipedia page found for this station.</p>
+      )}
 
       {info && status === 'success' && (
         <>
-          <p>{removeTags(info.snippet)}</p>
+          <p>{sanitizeHtml(info.snippet)}</p>
           <a href={info.pageUrl} target="_blank" rel="noreferrer">
             Read more on Wikipedia
           </a>
