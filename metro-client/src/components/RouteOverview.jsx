@@ -1,7 +1,7 @@
 import RouteBlock from './RouteBlock';
 import './RouteOverview.css';
 
-export default function RouteOverview({ route }) {
+export default function RouteOverview({ route, selectedStation }) {
   if (!route || !route.stations) return null;
 
   const line = route.stations[0].line;
@@ -15,7 +15,7 @@ export default function RouteOverview({ route }) {
         <section id="route-overview">
           {route &&
             route.stations.map((station) => (
-              <RouteBlock key={station.name} station={station} />
+              <RouteBlock key={station.name} station={station} selectedStation={selectedStation}/>
             ))}
         </section>
       </section>

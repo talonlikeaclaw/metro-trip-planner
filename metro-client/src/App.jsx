@@ -9,6 +9,7 @@ function App() {
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
   const [route, setRoute] = useState([]);
+  const [selectedStation, setSelectedStation] = useState('');
 
   return (
     <div className="App">
@@ -19,8 +20,8 @@ function App() {
         setEnd={setEnd}
         setRoute={setRoute}
       />
-      <RouteOverview route={route} />
-      <Map route={route} />
+      <RouteOverview route={route} selectedStation={selectedStation} />
+      <Map route={route} setSelectedStation={setSelectedStation} />
     </div>
   );
 }

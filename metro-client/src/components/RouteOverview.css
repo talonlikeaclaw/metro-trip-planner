@@ -48,3 +48,9 @@
   white-space: normal;
   max-width: 100px;
 }
+
+.route-block.active {
+  outline: 3px solid gold;
+  box-shadow: 0 0 8px gold;
+  transition: all 0.2s ease;
+}

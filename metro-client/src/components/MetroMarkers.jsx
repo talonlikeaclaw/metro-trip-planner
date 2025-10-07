@@ -10,7 +10,7 @@ const customIcon = new Icon({
   iconAnchor: [22, 30],
 });
 
-export default function MetroMarkers({ route }) {
+export default function MetroMarkers({ route, setSelectedStation }) {
   if (!route || !route.stations) return null;
 
   const points = route.stations.map((station) => [station.lat, station.lng]);
@@ -21,6 +21,11 @@ export default function MetroMarkers({ route }) {
           key={station.name}
           position={[station.lat, station.lng]}
           icon={customIcon}
+          eventHandlers={{
+            click: () => {
+              setSelectedStation(station.name);
+            },
+          }}
         >
           <Popup>
             <StationInfo stationName={station.name} />

@@ -1,10 +1,15 @@
 import './RouteOverview.css';
 
-export default function RouteBlock({ station }) {
+export default function RouteBlock({ station, selectedStation }) {
+  const isActive = station.name === selectedStation;
+
   return (
     <>
       <section className="route-item">
-        <div className="route-block" style={{ backgroundColor: station.line }}></div>
+        <div
+          className={`route-block ${isActive ? 'active' : ''}`}
+          style={{ backgroundColor: station.line }}
+        ></div>
         <p className="station-name">{station.name}</p>
       </section>
     </>

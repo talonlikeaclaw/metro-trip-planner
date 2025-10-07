@@ -6,7 +6,7 @@ import './Map.css';
 // See https://www.youtube.com/watch?v=jD6813wGdBA if you want to customize the map
 // further (optional)
 
-export default function Map({ route }) {
+export default function Map({ route, setSelectedStation }) {
   const attribution =
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -25,7 +25,12 @@ export default function Map({ route }) {
         className="leaflet-container"
       >
         <TileLayer attribution={attribution} url={tileUrl} />
-        {route && route.stations && <MetroMarkers route={route} />}
+        {route && route.stations && (
+          <MetroMarkers
+            route={route}
+            setSelectedStation={setSelectedStation}
+          />
+        )}
       </MapContainer>
     </div>
   );
