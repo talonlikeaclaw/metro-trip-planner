@@ -3,6 +3,7 @@
   width: 100%;
   flex: 2;
   border-radius: 12px;
+  min-height: 320px;
 }
 
 .ui-container {
@@ -68,4 +69,29 @@
 
 .ui-controls {
   flex: 1;
+}
+
+@media (max-width: 768px) {
+  .ui-container {
+    height: 65vh;
+    width: calc(100% - 1.5em);
+    margin: 0.75em auto 1.5em auto;
+    flex-direction: column;
+  }
+
+  .leaflet-container {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ui-container {
+    height: 58vh;
+    width: calc(100% - 1em);
+    margin: 0.5em auto 1em auto;
+  }
+
+  .leaflet-container {
+    min-height: 320px;
+  }
 }
