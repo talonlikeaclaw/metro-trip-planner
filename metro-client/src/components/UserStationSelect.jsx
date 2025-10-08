@@ -14,6 +14,26 @@ export default function UserStationSelect({
   const [lineStations, setLineStations] = useState([]);
 
   /**
+   * Infers metro line based on the station’s index in STM data order.
+   * The STM dataset is grouped by line:
+   *   - First 27 → Green
+   *   - Next 31 → Orange
+   *   - Next 3  → Yellow
+   *   - Remaining → Blue
+   */
+  function getLineByIndex(index) {
+    if (index < 27) {
+      return 'Green';
+    } else if (index < 27 + 31) {
+      return 'Orange';
+    } else if (index < 27 + 31 + 3) {
+      return 'Yellow';
+    } else {
+      return 'Blue';
+    }
+  }
+
+  /**
    * Reset downstream selections when the origin station changes.
    *
    * @param {string} nextStart - The next origin station.
