@@ -13,7 +13,7 @@ A full-stack STM metro trip planner that lets users choose a start and end stati
 - Origin select dropdown is populated with only station names for optimization.
 - Select an origin STM metro station, then choose a destination from the same line.
 - Destination select is populated with only station names for optimization.
-- Fetch STM station data from the Express API (`/api/stations`, `/api/lines/:line/stations`, `/api/route`).
+- Fetch STM station data from the Express API (`/api/stations`, `/api/lines/:station/stations`, `/api/route`).
 - Display all stations on the route, highlight the current selection, and render markers/polyline on the map.
 - Load supplementary station details from the Wikipedia Search API.
 - Serve the built React app from the Express server in production and support the Vite proxy during development.
@@ -63,8 +63,8 @@ Open [http://localhost:5173](http://localhost:5173) after running both servers t
 
 ## API Overview
 
-- `GET /api/stations` → `{ name, line }[]`
-- `GET /api/lines/:line/stations` → `{ name, line, lat, lng }[]`
+- `GET /api/stations` → `name[]`
+- `GET /api/lines/:station/stations` → `name[]`
 - `GET /api/route?from=A&to=B` → `{ line, from, to, count, stations[] }`
 
 ## Wikipedia Integration

@@ -24,35 +24,43 @@ app.get('/api/stations', (req, res, next) => {
 });
 
 /**
- * @route GET /api/lines/:line/stations
- * @description Returns all stations on a given line.
- *              Used to populate the second dropdown once the first station is selected.
- * @param {string} line - The color of the metro line ("Green", "Orange").
+ * @route GET /api/lines/:station/stations
+ * @description Returns all stations that share a line with a given station.
+ *              Used to populate the second dropdown once the origin station is selected.
+ * @param {string} line - The name of a station
  * @returns {Array<{name: string}>}
  */
-app.get('/api/lines/:line/stations', (req, res, next) => {
+app.get('/api/lines/:station/stations', (req, res, next) => {
   try {
-    // Validate line param
-    const lineParam = req.params.line?.trim();
+    // Validate station param
+    const stationParam = req.params.station?.trim();
 
-    if (!lineParam) {
+    if (!stationParam) {
       return res
         .status(400)
-        .json({ error: 'BadRequest', message: 'Line is required' });
+        .json({ error: 'BadRequest', message: 'Station is required' });
     }
 
-    // Normalize param to match LINE_MAP format
-    const normalized =
-      lineParam.charAt(0).toUpperCase() + lineParam.slice(1).toLowerCase();
+    // Find the station by case-insensitive match
+    const station = stationData.find(
+      ({ name }) => name.toLowerCase() === stationParam.toLowerCase()
+    );
+
+    if (!station) {
+      return res.status(404).json({
+        error: 'NotFound',
+        message: `Station ${stationParam} not found`,
+      });
+    }
 
     const stationsOnLine = stationData
-      .filter((station) => station.line === normalized)
+      .filter(({ line }) => line === station.line)
       .map(({ name }) => name);
 
     if (stationsOnLine.length === 0) {
       return res.status(404).json({
         error: 'NotFound',
-        message: `No stations found for line ${lineParam}`,
+        message: `No stations found on the line for ${stationParam}`,
       });
     }
 

@@ -14,26 +14,6 @@ export default function UserStationSelect({
   const [lineStations, setLineStations] = useState([]);
 
   /**
-   * Infers metro line based on the station’s index in STM data order.
-   * The STM dataset is grouped by line:
-   *   - First 27 → Green
-   *   - Next 31 → Orange
-   *   - Next 3  → Yellow
-   *   - Remaining → Blue
-   */
-  function getLineByIndex(index) {
-    if (index < 27) {
-      return 'Green';
-    } else if (index < 27 + 31) {
-      return 'Orange';
-    } else if (index < 27 + 31 + 3) {
-      return 'Yellow';
-    } else {
-      return 'Blue';
-    }
-  }
-
-  /**
    * Reset downstream selections when the origin station changes.
    *
    * @param {string} nextStart - The next origin station.
@@ -70,9 +50,8 @@ export default function UserStationSelect({
 
     async function fetchLineStations() {
       try {
-        const stationIndex = stations.indexOf(start);
-        const line = getLineByIndex(stationIndex);
-        const res = await fetch(`/api/lines/${line}/stations`);
+        const encodedStation = encodeURIComponent(start);
+        const res = await fetch(`/api/lines/${encodedStation}/stations`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         setLineStations(data);
@@ -82,13 +61,13 @@ export default function UserStationSelect({
         setRoute(null);
         setLineStations([]);
         setError(
-          'Unable to load stations for that line. Please choose another origin.'
+          'Unable to load stations for that origin. Please choose another station.'
         );
       }
     }
 
     fetchLineStations();
-  }, [start, stations, setError, setRoute]);
+  }, [start, setError, setRoute]);
 
   // Fetch metro route once we have tha start and end stations
   useEffect(() => {
