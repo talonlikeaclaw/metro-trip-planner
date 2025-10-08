@@ -3,8 +3,10 @@
   flex-direction: column;
   padding: 1em;
   margin: 1em;
-  border: 2px solid #ccc;
+  border: 1px solid #2f3336;
   border-radius: 12px;
+  background-color: #202324;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 #route-overview {
@@ -18,6 +20,8 @@
 
 #route-overview-header {
   font-size: 1.5em;
+  color: #f6f6f6;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
 }
 
 .route-item {
@@ -25,6 +29,7 @@
   flex-direction: column;
   align-items: center;
   width: 100px;
+  color: #f2f2f2;
 }
 
 .route-block {
@@ -37,6 +42,7 @@
   color: white;
   font-weight: bold;
   transition: transform 0.2s ease, box-shadow 0.2s ease, outline 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .route-block:hover {
@@ -45,7 +51,7 @@
 
 .station-name {
   font-size: 0.9em;
-  font-weight: bold;
+  font-weight: 600;
   margin-top: 0.4em;
   text-align: center;
   word-wrap: break-word;
@@ -55,7 +61,7 @@
 }
 
 .route-block.active {
-  outline: 3px solid gold;
-  box-shadow: 0 0 8px gold;
+  outline: 3px solid rgba(255, 215, 0, 0.8);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
   transition: transform 0.2s ease, box-shadow 0.2s ease, outline 0.2s ease;
 }

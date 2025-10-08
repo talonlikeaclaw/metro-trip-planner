@@ -4,12 +4,36 @@
   padding: 0;
 }
 
-.App {
-  font-family: sans-serif;
-  text-align: center;
+html,
+body {
   height: 100%;
+  background-color: #181a1b;
+}
+
+body {
+  color: #f2f2f2;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
 }
 
 #root {
-  height: 100vh;
+  min-height: 100%;
+}
+
+.App {
+  text-align: center;
+  min-height: 100vh;
+  background-color: #181a1b;
+}
+
+a {
+  color: #5cb8ff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: #8dd4ff;
+  text-decoration: underline;
 }
