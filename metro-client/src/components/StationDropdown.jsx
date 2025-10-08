@@ -19,8 +19,8 @@ export default function StationDropdown({
       >
         <option value="">-- Choose a station --</option>
         {options.map((s) => (
-          <option key={s.name} value={s.name}>
-            {s.name}
+          <option key={s} value={s}>
+            {s}
           </option>
         ))}
       </select>

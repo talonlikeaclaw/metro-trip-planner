@@ -10,13 +10,14 @@ let stationData;
 
 /**
  * @route GET /api/stations
- * @description Returns a simplified list of all metro station names and their lines.
+ * @description Returns a simplified list of all metro station names.
  *              Used to populate the first dropdown (starting station).
- * @returns {Array<{name: string, line: string}>}
+ * @returns {Array<{name: string}>}
  */
 app.get('/api/stations', (req, res, next) => {
   try {
-    res.json(stationData.map(({ name, line }) => ({ name, line })));
+    const stationNames = stationData.map(({ name }) => name );
+    res.json(stationNames);
   } catch (err) {
     next(err);
   }
@@ -27,7 +28,7 @@ app.get('/api/stations', (req, res, next) => {
  * @description Returns all stations on a given line.
  *              Used to populate the second dropdown once the first station is selected.
  * @param {string} line - The color of the metro line ("Green", "Orange").
- * @returns {Array<{name: string, line: string, lat: number, lng: number}>}
+ * @returns {Array<{name: string}>}
  */
 app.get('/api/lines/:line/stations', (req, res, next) => {
   try {
@@ -44,9 +45,9 @@ app.get('/api/lines/:line/stations', (req, res, next) => {
     const normalized =
       lineParam.charAt(0).toUpperCase() + lineParam.slice(1).toLowerCase();
 
-    const stationsOnLine = stationData.filter(
-      (station) => station.line === normalized
-    );
+    const stationsOnLine = stationData
+      .filter((station) => station.line === normalized)
+      .map(({ name }) => name);
 
     if (stationsOnLine.length === 0) {
       return res.status(404).json({

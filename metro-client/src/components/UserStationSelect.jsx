@@ -70,9 +70,9 @@ export default function UserStationSelect({
 
     async function fetchLineStations() {
       try {
-        const station = stations.find((s) => s.name === start);
-        if (!station) return;
-        const res = await fetch(`/api/lines/${station.line}/stations`);
+        const stationIndex = stations.indexOf(start);
+        const line = getLineByIndex(stationIndex);
+        const res = await fetch(`/api/lines/${line}/stations`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         setLineStations(data);
